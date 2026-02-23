@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureChat - Receiver Panel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <div class="theme-toggle-container">
+        <button class="theme-toggle" id="themeToggle">
+            <i class="fas fa-moon"></i>
+            <i class="fas fa-sun"></i>
+        </button>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fab fa-whatsapp"></i>
+                    <h2>Secure<span>Chat</span></h2>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="sender.html" class="nav-item">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>Sender</span>
+                </a>
+                <a href="receiver.html" class="nav-item active">
+                    <i class="fas fa-inbox"></i>
+                    <span>Receiver</span>
+                </a>
+                <a href="login.html" class="nav-item" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <div>
+                        <span id="currentUser">Loading...</span>
+                        <small class="user-role" id="userRole">Receiver</small>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="chat-header">
+                <h2><i class="fas fa-inbox"></i> Receive & Decrypt Messages</h2>
+                <div class="header-actions">
+                    <span id="receiverCurrentDateTime"></span>
+                </div>
+            </header>
+
+            <div class="receiver-grid">
+                <!-- Input Section -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-lock"></i> Encrypted Message</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <textarea id="encryptedInput" placeholder="Paste the encrypted message here..." rows="6"></textarea>
+                            <div class="input-actions">
+                                <button class="btn btn-small" id="pasteBtn">
+                                    <i class="fas fa-paste"></i> Paste
+                                </button>
+                                <button class="btn btn-small" id="loadMessageBtn">
+                                    <i class="fas fa-folder-open"></i> Load Saved
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="decryptionMethod">
+                                    <i class="fas fa-unlock"></i> Decryption Method
+                                </label>
+                                <select id="decryptionMethod">
+                                    <option value="caesar">Caesar Cipher</option>
+                                    <option value="base64">Base64 Encoding</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="receiverKey">
+                                    <i class="fas fa-key"></i> Secret Key
+                                </label>
+                                <div class="input-group">
+                                    <input type="password" id="receiverKey" placeholder="Enter secret key">
+                                    <button class="btn-icon" id="toggleKeyBtn" title="Show/Hide Key">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <small class="form-text">Must match the key used for encryption</small>
+                            </div>
+                        </div>
+
+                        <div class="button-group">
+                            <button class="btn btn-primary" id="decryptBtn">
+                                <i class="fas fa-unlock"></i> Decrypt Message
+                            </button>
+                            <button class="btn btn-secondary" id="clearReceiverBtn">
+                                <i class="fas fa-broom"></i> Clear All
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Output Section -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-comment"></i> Decrypted Message</h3>
+                        <div class="decryption-status" id="decryptionStatus">
+                            <i class="fas fa-lock"></i> <span>Awaiting Decryption</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="output-area">
+                            <div class="output-placeholder" id="receiverPlaceholder">
+                                <i class="fas fa-envelope-open"></i>
+                                <p>Decrypted message will appear here</p>
+                            </div>
+                            <div class="decrypted-output" id="decryptedOutput"></div>
+                        </div>
+
+                        <div class="output-actions">
+                            <button class="btn btn-small" id="copyDecryptedBtn">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                            <button class="btn btn-small" id="saveDecryptedBtn">
+                                <i class="fas fa-save"></i> Save
+                            </button>
+                        </div>
+
+                        <div class="message-info">
+                            <span id="receiverMessageStatus">No message decrypted</span>
+                            <span id="decryptionTime"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Message History -->
+            <section class="recent-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-history"></i> Decryption History</h3>
+                    <button class="btn btn-small btn-outline" id="clearHistoryBtn">
+                        <i class="fas fa-trash-alt"></i> Clear History
+                    </button>
+                </div>
+                <div class="messages-grid" id="messageHistory"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

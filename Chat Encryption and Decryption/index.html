@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureChat - WhatsApp Style Encrypted Messaging</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <div class="theme-toggle-container">
+        <button class="theme-toggle" id="themeToggle">
+            <i class="fas fa-moon"></i>
+            <i class="fas fa-sun"></i>
+        </button>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="logo">
+                <i class="fab fa-whatsapp"></i>
+                <h1>Secure<span>Chat</span></h1>
+            </div>
+            <div class="header-actions">
+                <a href="login.html" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </a>
+                <a href="login.html?register=true" class="btn btn-outline">
+                    <i class="fas fa-user-plus"></i> Register
+                </a>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Secure Messaging,<br><span>WhatsApp Style</span></h1>
+                <p>End-to-end encrypted messaging with a familiar interface. Choose your role and start chatting securely.</p>
+                <div class="hero-buttons">
+                    <a href="login.html" class="btn btn-primary btn-large">
+                        <i class="fas fa-comment"></i> Start Chatting
+                    </a>
+                    <a href="#features" class="btn btn-outline btn-large">
+                        <i class="fas fa-play"></i> See How It Works
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="chat-preview">
+                    <div class="chat-header">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>SecureChat</span>
+                    </div>
+                    <div class="chat-messages">
+                        <div class="message received">
+                            <div class="message-text">Hey! Is this secure?</div>
+                            <div class="message-time">12:45</div>
+                        </div>
+                        <div class="message sent">
+                            <div class="message-text">Yes! End-to-end encrypted 🔒</div>
+                            <div class="message-time">12:46</div>
+                        </div>
+                        <div class="message received">
+                            <div class="message-text">Perfect! Let's chat securely</div>
+                            <div class="message-time">12:47</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features-section">
+            <h2>Why Choose SecureChat?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>End-to-End Encryption</h3>
+                    <p>Your messages are encrypted before they leave your device. Only the intended recipient can read them.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-whatsapp"></i>
+                    </div>
+                    <h3>WhatsApp Style UI</h3>
+                    <p>Familiar interface with green accents and clean design that feels like home.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-tag"></i>
+                    </div>
+                    <h3>Role-Based Access</h3>
+                    <p>Choose to be a sender or receiver. Your experience is tailored to your role.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3>Message History</h3>
+                    <p>All your encrypted messages are saved locally for easy access and reference.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="how-it-works">
+            <h2>How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Choose Your Role</h3>
+                    <p>Select whether you want to send or receive messages during login.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Login / Register</h3>
+                    <p>Create an account or login to access your personalized panel.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Start Messaging</h3>
+                    <p>You'll be automatically directed to your selected panel. Start encrypting or decrypting messages.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>SecureChat</span>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="login.html">Login</a>
+                    <a href="sender.html">Sender</a>
+                    <a href="receiver.html">Receiver</a>
+                </div>
+                <div class="footer-copyright">
+                    © 2024 SecureChat. All rights reserved.
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+# Secure Chat - Encryption & Decryption System
+
+## 📋 Project Overview
+A professional-grade web application implementing client-side cryptography for secure messaging. This project demonstrates fundamental encryption/decryption techniques with a modern, user-friendly interface.
+
+## 🎯 Features
+- **Dual Panel System**: Separate interfaces for sender and receiver
+- **Multiple Ciphers**: Caesar Cipher and Base64 Encoding implementations
+- **Client-Side Security**: All encryption/decryption occurs in the browser
+- **Professional UI**: Modern, responsive design with dark mode support
+- **Message History**: Local storage for recent encrypted/decrypted messages
+- **Interactive Elements**: Toast notifications, copy-to-clipboard, keyboard shortcuts
+
+## 🛠️ Technologies Used
+- **HTML5**: Semantic markup and page structure
+- **CSS3**: Modern styling with CSS Grid, Flexbox, and CSS Variables
+- **JavaScript (Vanilla)**: No external libraries or frameworks
+- **Font Awesome**: Icons for enhanced UX
+- **Google Fonts**: Inter font family for clean typography
+
+## 🔐 Cryptography Implementation
+
+### 1. Caesar Cipher
+- **Algorithm**: Character substitution with key-based shift
+- **Encryption**: `C = (P + K) mod 26`
+- **Decryption**: `P = (C - K + 26) mod 26`
+- **Supports**: Letters (A-Z, a-z) and numbers (0-9)
+
+### 2. Base64 Encoding
+- **Purpose**: Binary-to-text encoding for data representation
+- **Implementation**: Native browser `btoa()` and `atob()` functions
+- **Usage**: Text transformation for secure transmission
+
+## 📁 Project Structure
